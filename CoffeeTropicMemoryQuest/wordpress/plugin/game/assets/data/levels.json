@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "name": "Classic",
+    "rows": 4,
+    "columns": 4,
+    "time": 45,
+    "pairs": 8,
+    "perfectBonus": 500
+  }
+]

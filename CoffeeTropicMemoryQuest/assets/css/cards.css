@@ -1,0 +1,229 @@
+/* ==========================================================
+   CoffeeTropic Memory Quest
+   cards.css
+========================================================== */
+
+/* ==========================================================
+   CARD
+========================================================== */
+
+.card {
+
+    position: relative;
+
+    width: var(--card-width);
+
+    height: var(--card-height);
+
+    cursor: pointer;
+
+    perspective: 1000px;
+
+    transition:
+        transform var(--transition-fast);
+
+}
+
+.card:hover {
+
+    transform: translateY(-6px);
+
+}
+
+.card.disabled {
+
+    cursor: default;
+
+    pointer-events: none;
+
+}
+
+/* ==========================================================
+   INNER
+========================================================== */
+
+.card-inner {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform .6s ease;
+
+}
+
+/* ==========================================================
+   FLIPPED
+========================================================== */
+
+.card.flipped .card-inner {
+
+    transform: rotateY(180deg);
+
+}
+
+/* ==========================================================
+   FRONT & BACK
+========================================================== */
+
+.card-face {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: var(--card-radius);
+
+    backface-visibility: hidden;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-medium);
+
+}
+
+/* ==========================================================
+   BACK
+========================================================== */
+
+.card-back {
+
+    background: linear-gradient(
+        145deg,
+        var(--color-primary),
+        var(--color-primary-dark)
+    );
+
+    border: 2px solid rgba(255,255,255,.12);
+
+}
+
+.card-back img {
+
+    width: 60%;
+
+    object-fit: contain;
+
+}
+
+/* ==========================================================
+   FRONT
+========================================================== */
+
+.card-front {
+
+    transform: rotateY(180deg);
+
+    background: var(--color-surface);
+
+    border: 2px solid var(--color-border);
+
+}
+
+.card-front img {
+
+    width: 72%;
+
+    object-fit: contain;
+
+}
+
+/* ==========================================================
+   MATCHED
+========================================================== */
+
+.card.matched {
+
+    pointer-events: none;
+
+}
+
+.card.matched .card-inner {
+
+    animation:
+        matchedPulse .6s ease;
+
+}
+
+.card.matched .card-front {
+
+    border-color: var(--color-secondary);
+
+    box-shadow:
+        0 0 20px rgba(216,162,76,.45);
+
+}
+
+/* ==========================================================
+   LOCKED
+========================================================== */
+
+.card.locked {
+
+    pointer-events: none;
+
+}
+
+/* ==========================================================
+   SHAKE
+========================================================== */
+
+.card.shake .card-inner {
+
+    animation:
+        shake .45s ease;
+
+}
+
+/* ==========================================================
+   WIN GLOW
+========================================================== */
+
+.card.win .card-front {
+
+    animation:
+        winnerGlow 1.5s infinite;
+
+}
+
+/* ==========================================================
+   STATES
+========================================================== */
+
+.card.hidden {
+
+    visibility: hidden;
+
+}
+
+.card.fade-out {
+
+    opacity: 0;
+
+    transition:
+        opacity .4s ease;
+
+}
+
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
+
+.card:focus-visible {
+
+    outline: 3px solid var(--color-secondary);
+
+    outline-offset: 4px;
+
+}

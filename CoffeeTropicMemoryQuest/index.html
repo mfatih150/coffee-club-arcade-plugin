@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <!-- =====================================================
+         Meta
+    ====================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="CoffeeTropic Memory Quest - CoffeeTropic'in resmi hafıza oyunu.">
+
+    <meta
+        name="theme-color"
+        content="#5A3825">
+
+    <title>CoffeeTropic Memory Quest</title>
+
+    <!-- =====================================================
+         Fonts
+    ====================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/menu.css">
+    <link rel="stylesheet" href="assets/css/cards.css">
+    <link rel="stylesheet" href="assets/css/hud.css">
+    <link rel="stylesheet" href="assets/css/popup.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/settings.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         LOADING
+    ====================================================== -->
+
+    <section
+        id="loadingScreen"
+        class="screen">
+
+        <div class="loading-content">
+
+            <img
+                id="loadingLogo"
+                src="assets/images/ui/logo.png"
+                alt="CoffeeTropic Logo">
+
+            <h1>CoffeeTropic</h1>
+
+            <p>Memory Quest</p>
+
+            <div id="loadingBar">
+
+                <div id="loadingProgress"></div>
+
+            </div>
+
+            <span id="loadingText">
+                Yükleniyor...
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         MAIN MENU
+    ====================================================== -->
+
+    <section
+        id="mainMenu"
+        class="screen hidden">
+
+        <div class="menu-container">
+
+            <img
+                id="menuLogo"
+                src="assets/images/ui/logo.png"
+                alt="CoffeeTropic Logo">
+
+            <h1>Memory Quest</h1>
+
+            <button id="playButton">
+                Oyuna Başla
+            </button>
+
+            <button id="settingsButton">
+                Ayarlar
+            </button>
+
+            <div class="best-score">
+
+                En İyi Puan
+
+                <span id="bestScore">
+                    0
+                </span>
+
+            </div>
+
+            <small>
+                Sürüm 1.0
+            </small>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         GAME
+    ====================================================== -->
+
+    <main
+        id="gameScreen"
+        class="hidden">
+
+        <!-- HUD -->
+
+        <header id="hud">
+
+            <div class="hud-item">
+
+                <span>Puan</span>
+
+                <strong id="score">0</strong>
+
+            </div>
+
+            <div class="hud-item">
+
+                <span>Hamle</span>
+
+                <strong id="moves">0</strong>
+
+            </div>
+
+            <div class="hud-item">
+
+                <span>Kombo</span>
+
+                <strong id="combo">0</strong>
+
+            </div>
+
+            <div class="hud-item">
+
+                <span>Süre</span>
+
+                <strong id="timer">45</strong>
+
+            </div>
+
+            <button
+                id="pauseButton"
+                aria-label="Duraklat">
+
+                ⏸
+
+            </button>
+
+        </header>
+
+        <!-- BOARD -->
+
+        <section id="boardWrapper">
+
+            <div id="gameBoard"></div>
+
+        </section>
+
+        <!-- TOAST -->
+
+        <div id="toastContainer"></div>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <img
+                src="assets/images/ui/logo-small.png"
+                alt="CoffeeTropic">
+
+            <span>
+
+                CoffeeTropic Memory Quest
+
+            </span>
+
+        </footer>
+
+    </main>
+
+        <!-- =====================================================
+         PAUSE POPUP
+    ====================================================== -->
+
+    <div
+        id="pausePopup"
+        class="popup-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pauseTitle">
+
+        <div class="popup">
+
+            <h2 id="pauseTitle">
+                Oyun Duraklatıldı
+            </h2>
+
+            <p>
+                Oyuna devam etmek için bir seçenek belirleyin
+            </p>
+
+            <div class="popup-buttons">
+
+                <button id="resumeButton">
+                    Devam Et
+                </button>
+
+                <button id="restartButton">
+                    Yeniden Başlat
+                </button>
+
+                <button id="pauseMenuButton">
+                    Ana Menü
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         SETTINGS POPUP
+    ====================================================== -->
+
+    <div
+        id="settingsPopup"
+        class="popup-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settingsTitle">
+
+        <div class="popup">
+
+            <h2 id="settingsTitle">
+                Ayarlar
+            </h2>
+
+            <div class="setting-item">
+
+                <label for="musicToggle">
+
+                    Müzik
+
+                </label>
+
+                <input
+                    id="musicToggle"
+                    type="checkbox"
+                    checked>
+
+            </div>
+
+            <div class="setting-item">
+
+                <label for="soundToggle">
+
+                    Ses Efektleri
+
+                </label>
+
+                <input
+                    id="soundToggle"
+                    type="checkbox"
+                    checked>
+
+            </div>
+
+            <div class="popup-buttons">
+
+                <button id="closeSettingsButton">
+                    Kapat
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         VICTORY POPUP
+    ====================================================== -->
+
+    <div
+        id="victoryPopup"
+        class="popup-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="victoryTitle">
+
+        <div class="popup">
+
+            <h2 id="victoryTitle">
+
+                🎉 Tebrikler!
+
+            </h2>
+
+            <p>
+
+                Tüm kartları doğru eşleştirdiniz.
+
+            </p>
+
+            <div class="popup-stats">
+
+                <div>
+
+                    Puan
+
+                    <strong id="victoryScore">
+                        0
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    Hamle
+
+                    <strong id="victoryMoves">
+                        0
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    Kalan Süre
+
+                    <strong id="victoryTime">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- =================================================
+                 REWARD / COUPON CLAIM
+            ================================================== -->
+
+            <div id="rewardBox" class="reward-box">
+
+                <p id="rewardIntro" class="reward-intro">
+                    Kuponunu almak için e-posta adresini gir!
+                </p>
+
+                <form id="rewardForm" class="reward-form">
+
+                    <input
+                        type="email"
+                        id="rewardEmail"
+                        class="reward-email"
+                        placeholder="ornek@eposta.com"
+                        autocomplete="email"
+                        required>
+
+                    <button type="submit" id="rewardSubmitButton">
+                        Kuponu Al
+                    </button>
+
+                </form>
+
+                <p id="rewardMessage" class="reward-message hidden"></p>
+
+                <div id="rewardCouponResult" class="reward-coupon hidden">
+
+                    <span>Kupon Kodun:</span>
+
+                    <strong id="rewardCouponCode"></strong>
+
+                </div>
+
+            </div>
+
+            <div class="popup-buttons">
+
+                <button id="playAgainButton">
+                    Tekrar Oyna
+                </button>
+
+                <button id="victoryMenuButton">
+                    Ana Menü
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         LOSE POPUP
+    ====================================================== -->
+
+    <div
+        id="losePopup"
+        class="popup-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="loseTitle">
+
+        <div class="popup">
+
+            <h2 id="loseTitle">
+
+                ⏰ Süre Doldu!
+
+            </h2>
+
+            <p>
+
+                Bu kez olmadı. Tekrar deneyebilirsin.
+
+            </p>
+
+            <!-- =================================================
+                 CONSOLATION EMAIL
+            ================================================== -->
+
+            <div id="loseRewardBox" class="reward-box">
+
+                <p id="loseRewardIntro" class="reward-intro">
+                    Kahve fırsatlarından haberdar olmak ister misin?
+                </p>
+
+                <form id="loseRewardForm" class="reward-form">
+
+                    <input
+                        type="email"
+                        id="loseRewardEmail"
+                        class="reward-email"
+                        placeholder="ornek@eposta.com"
+                        autocomplete="email"
+                        required>
+
+                    <button type="submit" id="loseRewardSubmitButton">
+                        Gönder
+                    </button>
+
+                </form>
+
+                <p id="loseRewardMessage" class="reward-message hidden"></p>
+
+            </div>
+
+            <div class="popup-buttons">
+
+                <button id="retryButton">
+                    Tekrar Dene
+                </button>
+
+                <button id="loseMenuButton">
+                    Ana Menü
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="assets/js/core/config.js"></script>
+    <script src="assets/js/core/dom.js"></script>
+    <script src="assets/js/core/events.js"></script>
+    <script src="assets/js/core/state.js"></script>
+
+    <script src="assets/js/managers/audio.js"></script>
+    <script src="assets/js/managers/storage.js"></script>
+    <script src="assets/js/managers/popup.js"></script>
+    <script src="assets/js/managers/ui.js"></script>
+    <script src="assets/js/managers/cards.js"></script>
+    <script src="assets/js/managers/board.js"></script>
+    <script src="assets/js/managers/timer.js"></script>
+    <script src="assets/js/managers/game.js"></script>
+
+    <!-- Coffee Club Arcade Core bridge (shared player/leaderboard SDK).
+         URLs come from the WordPress shortcode as query params — not
+         a hardcoded relative path — so it works no matter what folder
+         name the plugin was installed under. No-ops harmlessly if
+         Coffee Club Arcade isn't installed/active (no params present),
+         every call site feature-detects with `typeof CCA !== "undefined"`. -->
+    <script>
+        (function () {
+
+            var params = new URLSearchParams(window.location.search);
+
+            var sdkUrl = params.get("ccaSdkUrl");
+
+            var cssUrl = params.get("ccaCssUrl");
+
+            if (!sdkUrl) {
+
+                // Expected when the game is opened standalone
+                // (not through the WordPress shortcode) or when
+                // Coffee Club Arcade Core isn't active — but if
+                // you DO expect it here, this is the first thing
+                // to check.
+                console.warn(
+                    "[CCA] Bridge params not found in URL — " +
+                    "Coffee Club Arcade Core görünmüyor. Kontrol et: " +
+                    "1) Coffee Club Arcade Core eklentisi WP admin'de " +
+                    "'Etkin' mi, 2) oyun [coffeetropic_memory_quest] " +
+                    "shortcode'u üzerinden mi açılıyor (index.html'i " +
+                    "doğrudan açmak bu köprüyü atlar)."
+                );
+
+                window.CCA_READY = Promise.resolve(false);
+
+                return;
+
+            }
+
+            if (cssUrl) {
+
+                var link = document.createElement("link");
+
+                link.rel = "stylesheet";
+
+                link.href = cssUrl;
+
+                document.head.appendChild(link);
+
+            }
+
+            // Any game code that needs CCA (e.g. the "Play" button
+            // handler) should `await window.CCA_READY` first, so a
+            // fast click right after page load doesn't race the
+            // script tag and skip the identity popup.
+            window.CCA_READY = new Promise(function (resolve) {
+
+                var script = document.createElement("script");
+
+                script.src = sdkUrl;
+
+                script.onload = function () {
+
+                    console.info("[CCA] SDK yüklendi, oyuncu sistemi hazır.");
+
+                    resolve(true);
+
+                };
+
+                script.onerror = function () {
+
+                    console.error(
+                        "[CCA] SDK yüklenemedi: " + sdkUrl +
+                        " — dosya bu adreste yok ya da erişilemiyor."
+                    );
+
+                    resolve(false);
+
+                };
+
+                document.head.appendChild(script);
+
+            });
+
+        })();
+    </script>
+
+    <script src="wordpress/adapter.js"></script>
+    <script src="assets/js/rewards.js"></script>
+
+    <script src="assets/js/app.js"></script>
+
+</body>
+
+</html>

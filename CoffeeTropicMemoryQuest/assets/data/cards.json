@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Espresso",
+    "image": "assets/images/cards/espresso.png",
+    "category": "coffee",
+    "rarity": "common"
+  },
+  {
+    "id": 2,
+    "name": "Latte",
+    "image": "assets/images/cards/latte.png",
+    "category": "coffee",
+    "rarity": "common"
+  },
+  {
+    "id": 3,
+    "name": "Cappuccino",
+    "image": "assets/images/cards/cappuccino.png",
+    "category": "coffee",
+    "rarity": "common"
+  },
+  {
+    "id": 4,
+    "name": "Americano",
+    "image": "assets/images/cards/americano.png",
+    "category": "coffee",
+    "rarity": "common"
+  },
+  {
+    "id": 5,
+    "name": "V60",
+    "image": "assets/images/cards/v60.png",
+    "category": "brew",
+    "rarity": "rare"
+  },
+  {
+    "id": 6,
+    "name": "Moka Pot",
+    "image": "assets/images/cards/mokapot.png",
+    "category": "brew",
+    "rarity": "rare"
+  },
+  {
+    "id": 7,
+    "name": "French Press",
+    "image": "assets/images/cards/frenchpress.png",
+    "category": "brew",
+    "rarity": "rare"
+  },
+  {
+    "id": 8,
+    "name": "Coffee Bean",
+    "image": "assets/images/cards/bean.png",
+    "category": "ingredient",
+    "rarity": "epic"
+  }
+]

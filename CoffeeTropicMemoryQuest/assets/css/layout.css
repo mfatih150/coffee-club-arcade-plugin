@@ -1,0 +1,302 @@
+/* ==========================================================
+   CoffeeTropic Memory Quest
+   layout.css
+========================================================== */
+
+/* ==========================================================
+   RESET
+========================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================================
+   HTML & BODY
+========================================================== */
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: var(--font-family);
+
+    background: var(--color-background);
+
+    color: var(--color-text);
+
+    overflow: hidden;
+
+    user-select: none;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+/* ==========================================================
+   IMAGES
+========================================================== */
+
+img {
+
+    display: block;
+
+    max-width: 100%;
+
+}
+
+/* ==========================================================
+   BUTTON
+========================================================== */
+
+button {
+
+    border: none;
+
+    cursor: pointer;
+
+    outline: none;
+
+    font: inherit;
+
+    background: none;
+
+    transition: var(--transition-normal);
+
+}
+
+/* ==========================================================
+   LINKS
+========================================================== */
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+/* ==========================================================
+   LIST
+========================================================== */
+
+ul,
+ol {
+
+    list-style: none;
+
+}
+
+/* ==========================================================
+   SCREEN
+========================================================== */
+
+.screen {
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: var(--space-6);
+
+}
+
+/* ==========================================================
+   HIDDEN
+========================================================== */
+
+.hidden {
+
+    display: none !important;
+
+}
+
+/* ==========================================================
+   GAME SCREEN
+========================================================== */
+
+#gameScreen {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+/* ==========================================================
+   BOARD WRAPPER
+========================================================== */
+
+#boardWrapper {
+
+    flex: 1;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: var(--space-6);
+
+}
+
+/* ==========================================================
+   GAME BOARD
+========================================================== */
+
+#gameBoard {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: var(--board-gap);
+
+    justify-content: center;
+
+    align-content: center;
+
+}
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: var(--space-3);
+
+    padding: var(--space-4);
+
+    font-size: var(--font-sm);
+
+    color: var(--color-text-light);
+
+    border-top: 1px solid var(--color-border);
+
+    background: var(--color-surface);
+
+}
+
+footer img {
+
+    width: 30px;
+
+    height: 30px;
+
+}
+
+/* ==========================================================
+   TOAST CONTAINER
+========================================================== */
+
+#toastContainer {
+
+    position: fixed;
+
+    top: var(--space-6);
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--space-3);
+
+    z-index: var(--z-toast);
+
+    pointer-events: none;
+
+}
+
+/* ==========================================================
+   LOADING
+========================================================== */
+
+#loadingScreen {
+
+    background: linear-gradient(
+        180deg,
+        #6b4423,
+        #3c2415
+    );
+
+    color: white;
+
+}
+
+.loading-content {
+
+    width: min(90%, 420px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: var(--space-5);
+
+    text-align: center;
+
+}
+
+#loadingLogo {
+
+    width: 120px;
+
+}
+
+#loadingBar {
+
+    width: 100%;
+
+    height: 12px;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-round);
+
+    background: rgba(255,255,255,.15);
+
+}
+
+#loadingProgress {
+
+    width: 0;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: var(--color-secondary);
+
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "first_win",
+    "title": "First Roast",
+    "description": "Complete your first game.",
+    "points": 10
+  },
+  {
+    "id": "perfect_game",
+    "title": "Perfect Memory",
+    "description": "Finish with minimum moves.",
+    "points": 100
+  },
+  {
+    "id": "speed_runner",
+    "title": "Speed Runner",
+    "description": "Finish with more than 20 seconds remaining.",
+    "points": 50
+  }
+]

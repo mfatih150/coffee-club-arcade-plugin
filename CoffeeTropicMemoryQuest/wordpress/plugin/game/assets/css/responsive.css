@@ -1,0 +1,199 @@
+/**
+==========================================================
+CoffeeTropic Memory Quest
+responsive.css
+Responsive Layout
+==========================================================
+*/
+
+/* ======================================================
+   Large Desktop (1600px+)
+====================================================== */
+
+@media (min-width: 1600px) {
+
+    :root {
+
+        --card-width: 150px;
+        --card-height: 190px;
+
+    }
+
+    #gameBoard {
+
+        gap: var(--space-5);
+
+    }
+
+}
+
+/* ======================================================
+   Desktop (1200px)
+====================================================== */
+
+@media (max-width: 1200px) {
+
+    :root {
+
+        --card-width: 130px;
+        --card-height: 170px;
+
+    }
+
+}
+
+/* ======================================================
+   Laptop (992px)
+====================================================== */
+
+@media (max-width: 992px) {
+
+    :root {
+
+        --card-width: 110px;
+        --card-height: 145px;
+
+    }
+
+    #hud {
+
+        flex-wrap: wrap;
+
+        gap: var(--space-3);
+
+        height: auto;
+
+        padding: var(--space-4);
+
+    }
+
+}
+
+/* ======================================================
+   Tablet (768px)
+====================================================== */
+
+@media (max-width: 768px) {
+
+    :root {
+
+        --card-width: 90px;
+        --card-height: 120px;
+
+    }
+
+    .menu-container {
+
+        width: 95%;
+
+    }
+
+    .popup {
+
+        width: 92%;
+
+    }
+
+    #gameBoard {
+
+        gap: var(--space-3);
+
+    }
+
+    .hud-item {
+
+        min-width: 90px;
+
+    }
+
+}
+
+/* ======================================================
+   Mobile (576px)
+====================================================== */
+
+@media (max-width: 576px) {
+
+    :root {
+
+        --card-width: 72px;
+        --card-height: 96px;
+
+        --font-xl: 1.5rem;
+        --font-lg: 1.2rem;
+
+    }
+
+    .menu-logo {
+
+        width: 140px;
+
+    }
+
+    .menu-title {
+
+        font-size: var(--font-xl);
+
+    }
+
+    .menu-buttons button {
+
+        width: 100%;
+
+    }
+
+    #hud {
+
+        justify-content: center;
+
+    }
+
+    .hud-item {
+
+        flex: 1 1 calc(50% - 10px);
+
+    }
+
+    #gameBoard {
+
+        gap: 8px;
+
+    }
+
+}
+
+/* ======================================================
+   Small Mobile (400px)
+====================================================== */
+
+@media (max-width: 400px) {
+
+    :root {
+
+        --card-width: 60px;
+        --card-height: 82px;
+
+        --font-md: .9rem;
+        --font-sm: .8rem;
+
+    }
+
+    .popup {
+
+        padding: var(--space-5);
+
+    }
+
+    .popup-buttons {
+
+        flex-direction: column;
+
+    }
+
+    .popup-buttons button {
+
+        width: 100%;
+
+    }
+
+}

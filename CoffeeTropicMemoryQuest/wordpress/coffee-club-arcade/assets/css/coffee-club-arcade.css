@@ -1,0 +1,91 @@
+/* ==========================================================
+   Coffee Club Arcade — Shared SDK styles
+   ========================================================== */
+
+.cca-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 6, .72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    padding: 16px;
+}
+
+.cca-popup {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+}
+
+.cca-popup h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    color: #2b1a0f;
+}
+
+.cca-popup p {
+    margin: 0 0 16px;
+    color: #6b5c4f;
+    font-size: .9rem;
+}
+
+.cca-popup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cca-popup-form input {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #d8ccbe;
+    font-size: 1rem;
+}
+
+.cca-popup-form button {
+    padding: 12px;
+    border-radius: 10px;
+    background: #d8a24c;
+    color: #2b1a0f;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.cca-popup-form button:disabled {
+    opacity: .6;
+}
+
+.cca-popup-message {
+    margin-top: 12px;
+    color: #c0392b;
+    font-size: .85rem;
+}
+
+.cca-popup-message.hidden {
+    display: none;
+}
+
+/* Leaderboard shortcode */
+
+.cca-leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: system-ui, sans-serif;
+}
+
+.cca-leaderboard-table th,
+.cca-leaderboard-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8ddd0;
+}
+
+.cca-leaderboard-title {
+    font-family: system-ui, sans-serif;
+}

@@ -1,0 +1,275 @@
+/* ==========================================================
+   CoffeeTropic Memory Quest
+   hud.css
+========================================================== */
+
+/* ==========================================================
+   HUD CONTAINER
+========================================================== */
+
+#hud {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: var(--space-4);
+
+    min-height: var(--hud-height);
+
+    padding: var(--space-4) var(--space-6);
+
+    background: var(--color-surface);
+
+    border-bottom: 1px solid var(--color-border);
+
+    box-shadow: var(--shadow-small);
+
+    z-index: var(--z-hud);
+
+}
+
+/* ==========================================================
+   HUD ITEM
+========================================================== */
+
+.hud-item {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: var(--space-1);
+
+    padding: var(--space-2);
+
+    border-radius: var(--radius-medium);
+
+    background: rgba(90, 56, 37, 0.04);
+
+}
+
+/* ==========================================================
+   LABEL
+========================================================== */
+
+.hud-item span {
+
+    font-size: var(--font-sm);
+
+    color: var(--color-text-light);
+
+    font-weight: var(--font-medium);
+
+    text-transform: uppercase;
+
+    letter-spacing: .5px;
+
+}
+
+/* ==========================================================
+   VALUE
+========================================================== */
+
+.hud-item strong {
+
+    font-size: var(--font-xl);
+
+    font-weight: var(--font-bold);
+
+    color: var(--color-primary);
+
+}
+
+/* ==========================================================
+   TIMER
+========================================================== */
+
+#timer {
+
+    color: var(--color-success);
+
+    transition:
+        color var(--transition-fast),
+        transform var(--transition-fast);
+
+}
+
+/* Son 10 saniye */
+
+#timer.warning {
+
+    color: var(--color-warning);
+
+    animation: pulseTimer .8s infinite;
+
+}
+
+/* Son 5 saniye */
+
+#timer.danger {
+
+    color: var(--color-danger);
+
+    animation: pulseTimer .45s infinite;
+
+}
+
+/* ==========================================================
+   COMBO
+========================================================== */
+
+#combo.active {
+
+    color: var(--color-secondary);
+
+    animation: comboPop .35s ease;
+
+}
+
+/* ==========================================================
+   SCORE
+========================================================== */
+
+#score.updated {
+
+    animation: scoreFlash .35s ease;
+
+}
+
+/* ==========================================================
+   MOVES
+========================================================== */
+
+#moves {
+
+    transition: color var(--transition-fast);
+
+}
+
+/* ==========================================================
+   PAUSE BUTTON
+========================================================== */
+
+#pauseButton {
+
+    width: 52px;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--color-primary);
+
+    color: white;
+
+    font-size: 1.2rem;
+
+    box-shadow: var(--shadow-medium);
+
+    transition:
+        transform var(--transition-fast),
+        background var(--transition-fast),
+        box-shadow var(--transition-fast);
+
+}
+
+/* Hover */
+
+#pauseButton:hover {
+
+    background: var(--color-primary-light);
+
+    transform: scale(1.08);
+
+    box-shadow: var(--shadow-large);
+
+}
+
+/* Click */
+
+#pauseButton:active {
+
+    transform: scale(.95);
+
+}
+
+/* Keyboard */
+
+#pauseButton:focus-visible {
+
+    outline: 3px solid var(--color-secondary);
+
+    outline-offset: 4px;
+
+}
+
+/* ==========================================================
+   RESPONSIVE HUD
+========================================================== */
+
+@media (max-width: 768px) {
+
+    #hud {
+
+        padding: var(--space-3);
+
+        gap: var(--space-2);
+
+    }
+
+    .hud-item strong {
+
+        font-size: var(--font-lg);
+
+    }
+
+    .hud-item span {
+
+        font-size: var(--font-xs);
+
+    }
+
+    #pauseButton {
+
+        width: 46px;
+
+        height: 46px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #hud {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+    .hud-item {
+
+        min-width: 72px;
+
+    }
+
+}
